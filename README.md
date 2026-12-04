@@ -45,3 +45,17 @@ any input other than the file above, and running it again gives the same bytes.
 
 The text is the Complex's, reviewed by its scientific committees page by page against the printed mushaf (its page,
 "المراجعة العلمية والشرعية"). If you find any fault in a page, compare it with the Complex's own file first, and tell us.
+
+## `madinah-1441-small/`: the same mushaf in black and white, about 6 MB
+
+604 page images, `p001.webp` to `p604.webp`, and `SHA256SUMS`: 5,847,136 bytes in all, made 2026-12-04 for people on
+slow or metered connections. Same source file, same permission and same fixed boxes as `madinah-1441/` above.
+
+**What was done to the pages, and nothing else.** Each page was drawn by `pdftoppm` so that the kept part is 488 pixels
+wide (pages 1 and 2, whose script is set small inside a wide ornament, 1080); every pixel darker than grey level 151
+became black and every other pixel white; saved as lossless WebP. This keeps the script, its marks and the ayah
+numbers, and drops what the print has in pale green: the page frame and the roundels around the ayah numbers. No
+letter or mark was drawn, moved or retouched. The script is [`tools/make_small_pages.py`](tools/make_small_pages.py),
+a copy of `tools/mushaf/make_pages.py` in the app's repository; it refuses any input other than the Complex's file.
+
+These pages are coarser than `madinah-1441/`. If a mark is hard to read, compare the page there.
