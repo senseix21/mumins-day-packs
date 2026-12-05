@@ -58,4 +58,18 @@ numbers, and drops what the print has in pale green: the page frame and the roun
 letter or mark was drawn, moved or retouched. The script is [`tools/make_small_pages.py`](tools/make_small_pages.py),
 a copy of `tools/mushaf/make_pages.py` in the app's repository; it refuses any input other than the Complex's file.
 
-These pages are coarser than `madinah-1441/`. If a mark is hard to read, compare the page there.
+These pages proved too coarse to read from and the app no longer lists them (2026-12-05); use `madinah-1441-pdf/`.
+
+## `madinah-1441-pdf/`: the same mushaf, sharp, black and white, about 11 MB
+
+604 one-page PDF files, `p001.pdf` to `p604.pdf`, and `SHA256SUMS`: 11,455,437 bytes in all, made 2026-12-05. Same
+source file, same permission and same fixed boxes as `madinah-1441/` above.
+
+**What was done to the pages, and nothing else.** Each page was drawn by `pdftoppm` so that the kept part is 1440
+pixels wide; every pixel darker than grey level 151 became black and every other pixel white; the picture was coded as
+lossless JBIG2 by jbig2enc 0.29 (`jbig2 -p`, generic coding, which keeps every pixel; the symbol mode, which can put
+one shape in place of a similar one, is not used) and wrapped as a one-page PDF. This keeps the script, its marks and
+the ayah numbers, and drops what the print has in pale green: the page frame and the roundels around the ayah
+numbers. No letter or mark was drawn, moved or retouched. The script is
+[`tools/make_pdf_pages.py`](tools/make_pdf_pages.py), a copy of `tools/mushaf/make_pages.py` in the app's repository;
+it refuses any input other than the Complex's file.
